@@ -58,5 +58,6 @@ jobs:
         uses: diverta/workflow-webhook@v3
         with:
           webhook_url: "https://hasebe.g.kuroco.app/direct/menu/github/"
-          webhook_secret: "7c0efe0b7bc988439947edb66434f459"
+          webhook_auth_type: header
+          webhook_auth: "X-Kuroco-Auth:token ${{ secrets.KUROCO_DEPLOY_TOKEN }}"
           data: '{"single_zip":"1","domain":"hasebe.g.kuroco-front.app", "repository":"${{ github.repository }}", "run_id":"${{ github.run_id }}", "hash":"${{ github.sha }}"}'
